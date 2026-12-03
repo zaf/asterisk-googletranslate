@@ -1,20 +1,17 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
-    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-
-<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta name="generator" content="HTML Tidy for Linux/x86 (vers 25 March 2009), see www.w3.org" />
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <meta name="generator" content="HTML Tidy for Linux/x86 (vers 25 March 2009), see www.w3.org">
+  <meta charset="utf-8">
 
   <title>Text translation for Asterisk PBX</title>
   <meta name="description" content=
-  "Asterisk AGI script for text translation using Google Translate API." />
-  <style type="text/css">
-/*<![CDATA[*/
+  "Asterisk AGI script for text translation using Google Translate API.">
+  <style>
     body {
       margin-top: 1.0em;
       background-color: #f6772f;
-      font-family: Helvetica, Arial, FreeSans, san-serif;
+      font-family: Helvetica, Arial, FreeSans, sans-serif;
       color: #000000;
     }
     #container {
@@ -29,29 +26,20 @@
     a { color: #ffffff; }
     .description { font-size: 1.2em; margin-bottom: 30px; margin-top: 30px; font-style: italic;}
     .download { float: right; }
+    .download img { border: 0; }
     pre { background: #000; color: #fff; padding: 15px;}
     hr { border: 0; width: 80%; border-bottom: 1px solid #aaa}
     .footer { text-align:center; padding-top:30px; font-style: italic; }
-  /*]]>*/
-  </style>
-  <style type="text/css">
-/*<![CDATA[*/
-  img.c1 {position: absolute; top: 0; right: 0; border: 0;}
-  /*]]>*/
   </style>
 </head>
 
 <body>
-  <a href="https://github.com/zaf/asterisk-googletranslate"><img class="c1" src=
-  "http://s3.amazonaws.com/github/ribbons/forkme_right_darkblue_121621.png" alt=
-  "Fork me on GitHub" /></a>
-
   <div id="container">
     <div class="download">
-      <a href="https://github.com/zaf/asterisk-googletranslate/zipball/master"><img border="0" width=
-      "90" src="https://github.com/images/modules/download/zip.png" /></a> <a href=
-      "https://github.com/zaf/asterisk-googletranslate/tarball/master"><img border="0" width="90" src=
-      "https://github.com/images/modules/download/tar.png" /></a>
+      <a href="https://github.com/zaf/asterisk-googletranslate/zipball/master"><img width=
+      "90" src="https://github.com/images/modules/download/zip.png" alt="Download ZIP archive"></a> <a href=
+      "https://github.com/zaf/asterisk-googletranslate/tarball/master"><img width="90" src=
+      "https://github.com/images/modules/download/tar.png" alt="Download TAR archive"></a>
     </div>
 
     <h1><a href="https://github.com/zaf/asterisk-googletranslate">Text translation for
@@ -62,51 +50,53 @@
     </div>
 
     <p>This script makes use of Google Translate API v2 to translate text strings and return them as channel variables.
-		See <a href="https://raw.github.com/zaf/asterisk-googletranslate/master/README">README</a> for a complete list
-    of supported languages.</p>
+		See the <a href="https://raw.githubusercontent.com/zaf/asterisk-googletranslate/master/README">README</a> for project documentation and
+    <a href="https://cloud.google.com/translate/docs/languages">Google's supported languages list</a> for available languages.</p>
 
     <h2>Dependencies</h2>
 
-    <p>Perl:        The Perl Programming Language<br />
-    perl-libwww:    The World-Wide Web library for Perl<br />
-    perl-libjson:   Module for manipulating JSON-formatted data<br />
-	IO-Socket-SSL:  Perl module that implements an interface to SSL sockets<br />
-	API Key from google<br />
-	Internet access in order to contact google and get the language data.</p>
+    <p>Perl:        The Perl Programming Language<br>
+    perl-libwww:    The World-Wide Web library for Perl<br>
+    perl-libjson:   Module for manipulating JSON-formatted data<br>
+	IO-Socket-SSL:  Perl module that implements an interface to SSL sockets<br>
+	URI:            Perl module for URI handling and escaping<br>
+	API key from Google<br>
+	Internet access in order to contact Google and get the language data.</p>
 
     <h2>Install</h2>
 
-    <p>To install copy googletranslate.agi to your agi-bin directory.<br />
-    Usually this is /var/lib/asterisk/agi-bin/<br />
-    To make sure check your /etc/asterisk/asterisk.conf file</p>
+    <p>To install, copy googletranslate.agi to your agi-bin directory.<br>
+    Usually this is /var/lib/asterisk/agi-bin/<br>
+    To make sure, check your /etc/asterisk/asterisk.conf file<br>
+    Set your Google API key as the value of <code>$appid</code> in googletranslate.agi.</p>
 
     <h2>Usage</h2>
 
     <p><b>agi(googletranslate.agi,"text",[target language],[source language])</b>:
-	The text string will be send to google translate for translation to target language.
+	The text string will be sent to Google Translate for translation to the target language.
 	The translated text will be stored as a channel variable named <b>'gtranslation'</b>.
-	The setting of source language is optional, if not set the tranlator engine will try to auto detect it.
-	If both target language and source language are omitted the script performs language
-	detection on the given text string and returns the two-character language code
+	The source language setting is optional; if it is not set, the translator engine will try to auto-detect it.
+	If both the target and source languages are omitted, the script performs language
+	detection on the given text string and returns the language code
 	as the value of the channel variable <b>'glang'</b>.</p>
 
     <p>Asterisk dialplan examples:</p>
     <pre>
-;Translate a text string from english to french:
+;Translate a text string from English to French:
 exten => 1234,1,agi(googletranslate.agi,"This is some random text.",fr)
 exten => 1234,n,Verbose(1,Translated text: ${gtranslation})
 
-;Translate from greek to german:
+;Translate from Greek to German:
 exten => 1234,1,agi(googletranslate.agi,"Αυτό είναι ένα απλό τέστ στα ελληνικά.",de)
 exten => 1234,n,Verbose(1,Translated text: ${gtranslation})
 
-;Translate from japanese to english:
+;Translate from Japanese to English:
 exten => 1234,1,agi(googletranslate.agi,"これは、日本の簡単なテストです。良い一日を。",en)
 exten => 1234,n,Verbose(1,Translated text: ${gtranslation})
 
 </pre>
     <pre>
-;Translate string to many languages:
+;Translate a string into many languages:
 exten => 1235,1,Set(MYTEXT="This is some random text for translation.")
 exten => 1235,n,agi(googletranslate.agi,"${MYTEXT}",it)
 exten => 1235,n,Verbose(1,In Italian: ${gtranslation})
@@ -131,40 +121,39 @@ exten => 1236,n,Verbose(1,Detected language: ${glang})
 
     <h2>License</h2>
 
-    <p>The googletranslate script for asterisk is distributed under the GNU General Public License
+    <p>The googletranslate script for Asterisk is distributed under the GNU General Public License
     v2.</p>
 
     <h2>Authors</h2>
 
-    <p><a href="http://github.com/zaf">Lefteris Zafiris</a> (zaf@fastmail.com)<br /></p>
+    <p><a href="https://github.com/zaf">Lefteris Zafiris</a> (zaf@fastmail.com)</p>
 
     <h2>Download</h2>
 	<p>You can get the latest stable version <a href=
-    "https://github.com/downloads/zaf/asterisk-googletranslate/asterisk-googletranslate-0.2.tar.gz">here</a>.<br />
-	Develompent snapshots are available in either <a href=
-    "https://github.com/zaf/asterisk-googletranslate/zipball/master">zip</a> or <a href=
-    "https://github.com/zaf/asterisk-googletranslate/tarball/master">tar formats.</a></p><a href=
-    "https://github.com/zaf/asterisk-googletranslate/tarball/master"></a>
+    "https://github.com/zaf/asterisk-googletranslate/archive/refs/tags/v0.2.tar.gz">here</a>.<br>
+	Development snapshots are available in either <a href=
+    "https://github.com/zaf/asterisk-googletranslate/zipball/master">ZIP</a> or <a href=
+    "https://github.com/zaf/asterisk-googletranslate/tarball/master">TAR</a> format.</p>
 
-    <p>You can also clone the project with <a href="http://git-scm.com">Git</a> by running:</p>
+    <p>You can also clone the project with <a href="https://git-scm.com">Git</a> by running:</p>
     <pre>
-$ git clone git://github.com/zaf/asterisk-googletranslate
+$ git clone https://github.com/zaf/asterisk-googletranslate.git
 </pre>
 
     <h2>Links</h2>
 
-	<p><a href="http://zaf.github.com/asterisk-speech-recog/">Speech recognition for asterisk</a><br />
-    <a href="http://zaf.github.com/asterisk-googletts/">GoogleTTS text to speech script for
-    asterisk</a><br />
-    <a href="http://zaf.github.com/asterisk-mstranslate/">Text translation using Microsoft Translator API
-	for asterisk</a><br />
-	<a href="http://zaf.github.com/asterisk-mstts/">Speech synthesis using Microsoft Translator
-    API for Asterisk</a><br />
-    <a href="http://zaf.github.com/Asterisk-Flite/">Asterisk Flite text to speech module</a><br />
-    <a href="http://zaf.github.com/Asterisk-eSpeak/">Asterisk e-Speak text to speech module</a></p>
+	<p><a href="https://zaf.github.io/asterisk-speech-recog/">Speech recognition for Asterisk</a><br>
+    <a href="https://zaf.github.io/asterisk-googletts/">GoogleTTS text to speech script for
+    Asterisk</a><br>
+    <a href="https://zaf.github.io/asterisk-mstranslate/">Text translation using Microsoft Translator API
+	for Asterisk</a><br>
+	<a href="https://zaf.github.io/asterisk-mstts/">Speech synthesis using Microsoft Translator
+    API for Asterisk</a><br>
+    <a href="https://zaf.github.io/Asterisk-Flite/">Asterisk Flite text to speech module</a><br>
+    <a href="https://zaf.github.io/Asterisk-eSpeak/">Asterisk e-Speak text to speech module</a></p>
 
     <div class="footer">
-      get the source code on GitHub : <a href=
+      Get the source code on GitHub: <a href=
       "https://github.com/zaf/asterisk-googletranslate">zaf/asterisk-googletranslate</a>
     </div>
   </div>
