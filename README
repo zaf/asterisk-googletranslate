@@ -13,46 +13,46 @@ perl-libwww   The World-Wide Web library for Perl
 perl-libjson  Module for manipulating JSON-formatted data
 IO-Socket-SSL Perl module that implements an interface to SSL sockets.
 
-API Key from google
-Internet access in order to contact google and get the language data.
+API key from Google
+Internet access in order to contact Google and get the language data.
 
 ------------
 Installation
 ------------
-To install copy googletranslate.agi to your agi-bin directory.
+To install, copy googletranslate.agi to your agi-bin directory.
 Usually this is /var/lib/asterisk/agi-bin/
-To make sure check your /etc/asterisk/asterisk.conf file
+To make sure, check your /etc/asterisk/asterisk.conf file
 
 -----
 Usage
 -----
 agi(googletranslate.agi,"text",[target language],[source language]):
- The text string will be send to google translate for translation to target language.
+ The text string will be sent to Google Translate for translation to the target language.
  The translated text will be stored as a channel variable named 'gtranslation'.
- The setting of source language is optional, if not set the tranlator engine
- will try to auto detect it.
- If both target language and source language are omitted the script performs language
+ The source language setting is optional; if it is not set, the translator engine
+ will try to auto-detect it.
+ If both the target and source languages are omitted, the script performs language
  detection on the given text string and returns the two-character language code
- as the value of the channel variable 'glang'
+ as the value of the channel variable 'glang'.
 
 --------
 Examples
 --------
-sample dialplan code for your extensions.conf
+Sample dialplan code for your extensions.conf
 
-;Translate a text string from english to french:
+;Translate a text string from English to French:
 exten => 1234,1,agi(googletranslate.agi,"This is some random text.",fr)
 exten => 1234,n,Verbose(1,Translated text: ${gtranslation})
 
-;Translate from greek to german:
+;Translate from Greek to German:
 exten => 1234,1,agi(googletranslate.agi,"Αυτό είναι ένα απλό τέστ στα ελληνικά.",de)
 exten => 1234,n,Verbose(1,Translated text: ${gtranslation})
 
-;Translate from japanese to english:
+;Translate from Japanese to English:
 exten => 1234,1,agi(googletranslate.agi,"これは、日本の簡単なテストです。良い一日を。",en)
 exten => 1234,n,Verbose(1,Translated text: ${gtranslation})
 
-;Translate string to many languages:
+;Translate a string into many languages:
 exten => 1235,1,Set(MYTEXT="This is some random text for translation.")
 exten => 1235,n,agi(googletranslate.agi,"${MYTEXT}",it)
 exten => 1235,n,Verbose(1,In Italian: ${gtranslation})
@@ -98,7 +98,7 @@ yi	zh	zh-TW
 -------
 License
 -------
-The googletranslate script for asterisk is distributed under
+The googletranslate script for Asterisk is distributed under
 the GNU General Public License v2. See COPYING for details.
 
 --------

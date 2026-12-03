@@ -29,7 +29,7 @@ my $input;
 my $in_lang;
 my $out_lang;
 my $timeout = 10;
-my $url     = "https://www.googleapis.com/language/translate/v2";
+my $url     = "https://translation.googleapis.com/language/translate/v2";
 
 VERSION_MESSAGE() if (!@ARGV);
 

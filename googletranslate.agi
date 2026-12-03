@@ -48,7 +48,7 @@ my %AGI;
 my $text;
 my $in_lang;
 my $out_lang;
-my $url = "https://www.googleapis.com/language/translate/v2";
+my $url = "https://translation.googleapis.com/language/translate/v2";
 
 # Store AGI input #
 ($AGI{arg_1}, $AGI{arg_2}, $AGI{arg_3}) = @ARGV;
@@ -120,7 +120,10 @@ die "$name Failed to fetch file.\n" if (!$response->is_success);
 my $jdata = decode_json $response->content;
 
 if ($out_lang) {
-	print "SET VARIABLE \"gtranslation\" \"$$jdata{data}{translations}[0]{translatedText}\"\n";
+	my $translation = $$jdata{data}{translations}[0]{translatedText};
+	$translation =~ s/[[:cntrl:]]/ /g;
+	$translation =~ s/([\\"])/\\$1/g;
+	print "SET VARIABLE \"gtranslation\" \"$translation\"\n";
 	checkresponse();
 } else {
 	print "SET VARIABLE \"glang\" \"$$jdata{data}{detections}[0][0]{language}\"\n";
